@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Private page</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffe9e3,#1c1512);--ink:light-dark(#1a1817,#f6e9e4);--card:light-dark(#fffaf8,#2a211d);--teal:light-dark(#0a5a62,#0d5e66);--err:light-dark(#990f3d,#ff8fae)}
 *{box-sizing:border-box}
@@ -33,7 +34,8 @@ $('f').addEventListener('submit',async e=>{
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(D.s),iterations:D.n},k,{name:'AES-GCM',length:256},false,['decrypt']);
   const z=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(D.i)},key,u(D.c));
   const t=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  document.open();document.write(t);document.close();
+  const icons=[...document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]')].map(e=>e.outerHTML).join('');
+  document.open();document.write(t);document.close();document.head.insertAdjacentHTML('beforeend',icons);
  }catch(x){$('m').textContent='That password did not work.';$('b').disabled=false;$('b').textContent='Open';$('p').select()}
 });
 }
